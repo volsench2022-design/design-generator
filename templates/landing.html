@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Board Creator - Design Your Aesthetic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">🎨</span>
+                <h1>Mood Board</h1>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('gallery') }}" class="nav-link">📂 Gallery</a>
+                <a href="{{ url_for('settings') }}" class="nav-link">⚙️ Settings</a>
+                <button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Create Beautiful Mood Boards</h1>
+            <p>Organize images, colors, and inspiration in one place</p>
+            
+            <div class="hero-buttons">
+                <a href="{{ url_for('templates') }}" class="btn btn-primary btn-large">
+                    🎨 Browse Templates
+                </a>
+                <a href="{{ url_for('editor') }}" class="btn btn-secondary btn-large">
+                    ✨ Start Blank Board
+                </a>
+                <a href="{{ url_for('gallery') }}" class="btn btn-outline btn-large">
+                    📂 My Boards
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2>What You Can Do</h2>
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon">🖼️</div>
+                <h3>Add Images</h3>
+                <p>Upload photos and images via drag-and-drop</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🎨</div>
+                <h3>Color Swatches</h3>
+                <p>Pick colors with a beautiful color picker</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">✏️</div>
+                <h3>Add Notes</h3>
+                <p>Write captions, quotes, and inspiration</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">📥</div>
+                <h3>Export</h3>
+                <p>Download your mood board as an image</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">💾</div>
+                <h3>Auto-Save</h3>
+                <p>Your work is saved automatically</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🌙</div>
+                <h3>Dark Mode</h3>
+                <p>Toggle between light and dark themes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Preview -->
+    <section class="templates-preview">
+        <h2>Choose a Style</h2>
+        <div class="templates-preview-grid">
+            <div class="template-preview">
+                <div class="color-dots">
+                    <div class="dot" style="background: #1a1a1a;"></div>
+                    <div class="dot" style="background: #d4af37;"></div>
+                    <div class="dot" style="background: #800020;"></div>
+                    <div class="dot" style="background: #4a0e4e;"></div>
+                </div>
+                <p>Dark Aesthetic</p>
+            </div>
+            <div class="template-preview">
+                <div class="color-dots">
+                    <div class="dot" style="background: #2d5016;"></div>
+                    <div class="dot" style="background: #61876e;"></div>
+                    <div class="dot" style="background: #a4ac86;"></div>
+                    <div class="dot" style="background: #f4d9c7;"></div>
+                </div>
+                <p>Nature</p>
+            </div>
+            <div class="template-preview">
+                <div class="color-dots">
+                    <div class="dot" style="background: #0a0e27;"></div>
+                    <div class="dot" style="background: #0f52ba;"></div>
+                    <div class="dot" style="background: #00d9ff;"></div>
+                    <div class="dot" style="background: #ff006e;"></div>
+                </div>
+                <p>Futuristic</p>
+            </div>
+        </div>
+        <a href="{{ url_for('templates') }}" class="btn btn-primary" style="margin-top: 2rem;">View All Templates →</a>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Create?</h2>
+        <p>Start building your mood board right now. It takes seconds to get started!</p>
+        <a href="{{ url_for('editor') }}" class="btn btn-primary btn-large">Start Creating Now ✨</a>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Board Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; color: inherit;">
+                    <span class="logo-icon">🎨</span>
+                    <h1>Mood Board</h1>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <input type="text" class="board-title-input" id="boardTitle" placeholder="Untitled Board" maxlength="50">
+                <button class="theme-btn" id="themeToggle" title="Toggle dark/light mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="editor-container">
+        <!-- Sidebar - Toolbar -->
+        <aside class="sidebar">
+            <div class="toolbar">
+                <h3>Tools</h3>
+                
+                <div class="tool-section">
+                    <label class="tool-label">Image</label>
+                    <div class="input-group">
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <button class="btn btn-tool" id="uploadImageBtn" title="Upload image">
+                            📤 Upload
+                        </button>
+                        <button class="btn btn-tool" id="searchImageBtn" title="Search Unsplash">
+                            🔍 Search
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <label class="tool-label">Color</label>
+                    <div class="input-group">
+                        <input type="color" id="colorPicker" value="#FF6B6B">
+                        <button class="btn btn-tool" id="addColorBtn">
+                            🎨 Add Color
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <label class="tool-label">Text Note</label>
+                    <div class="input-group">
+                        <input type="text" id="textInput" placeholder="Enter text..." maxlength="100">
+                        <button class="btn btn-tool" id="addTextBtn">
+                            ✏️ Add Text
+                        </button>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="tool-section">
+                    <label class="tool-label">Templates</label>
+                    <select id="templateSelect" class="template-select">
+                        <option value="">None</option>
+                        <option value="dark-aesthetic">🌙 Dark Aesthetic</option>
+                        <option value="nature">🌿 Nature</option>
+                        <option value="futuristic">🚀 Futuristic</option>
+                        <option value="minimal">⚪ Minimal</option>
+                    </select>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="tool-section">
+                    <label class="tool-label">Board Actions</label>
+                    <button class="btn btn-secondary btn-block" id="saveBtn">
+                        💾 Save Board
+                    </button>
+                    <button class="btn btn-secondary btn-block" id="exportBtn">
+                        📥 Export as Image
+                    </button>
+                    <button class="btn btn-secondary btn-block" id="clearBtn">
+                        🗑️ Clear All
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Canvas -->
+        <main class="canvas-area">
+            <div class="canvas" id="canvas">
+                <div class="canvas-placeholder">
+                    <p>Drag images here or use the toolbar to add items</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Search Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Search Images (Unsplash)</h3>
+                <button class="close-btn" id="closeSearchModal">&times;</button>
+            </div>
+            <div class="search-input-group">
+                <input type="text" id="searchInput" placeholder="Search for images..." maxlength="100">
+                <button class="btn btn-primary" id="searchBtn">Search</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- Results populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <button class="context-menu-item" id="copyColorBtn">
+            📋 Copy Color Code
+        </button>
+        <button class="context-menu-item" id="deleteItemBtn">
+            🗑️ Delete
+        </button>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>
